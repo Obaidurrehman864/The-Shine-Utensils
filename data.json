@@ -1,0 +1,434 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "Stainless Steel Spatula Set",
+      "brand": "Stellar Cookware",
+      "desc": "Durable & heat resistant, ideal for frying & flipping.",
+      "price": 1299,
+      "old": 1799,
+      "rating": 4.7,
+      "reviews": 234,
+      "img": "https://m.media-amazon.com/images/I/713yG7xlpkL._AC_UF894,1000_QL80_.jpg",
+      "tags": [
+        "bestseller"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Bamboo Serving Spoon (3 pcs)",
+      "brand": "HomeEssentials",
+      "desc": "Eco-friendly bamboo, gentle on cookware.",
+      "price": 899,
+      "old": 0,
+      "rating": 4.4,
+      "reviews": 89,
+      "img": "https://www.evasolo.com/%2FFiles%2FImages%2FPlytix%2FLifestyle_Photo_1%2F530470_530471_530472_530473_530474NordickitchenToolsBambooL.jpg",
+      "tags": [
+        "new"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Non-stick Turner",
+      "brand": "ChefLine",
+      "desc": "Thin edge for precise flipping, dishwasher safe.",
+      "price": 599,
+      "old": 799,
+      "rating": 4.2,
+      "reviews": 64,
+      "img": "https://www.robertwelch.com/cdn/shop/products/SignatureNon-StickUtensilsCK00_0ca11096-657b-4e88-8c13-c89b94e646fd.jpg?crop=center&height=2048&v=1722856022&width=2048",
+      "tags": []
+    },
+    {
+      "id": "4",
+      "name": "Premium Whisk",
+      "brand": "Stellar Cookware",
+      "desc": "Balloon whisk for airy batters and sauces.",
+      "price": 499,
+      "old": 0,
+      "rating": 4.5,
+      "reviews": 112,
+      "img": "https://ca.shopviva.com/cdn/shop/products/V836123_2048x.jpg?v=1652773311",
+      "tags": []
+    },
+    {
+      "id": "5",
+      "name": "Chef Knife (8\")",
+      "brand": "ChefLine",
+      "desc": "Hand-forged blade with ergonomic handle.",
+      "price": 3499,
+      "old": 4299,
+      "rating": 4.8,
+      "reviews": 560,
+      "img": "https://www.messermeister.com/cdn/shop/collections/chefs.jpg?v=1746726641",
+      "tags": [
+        "bestseller"
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Silicone Spatula Set",
+      "brand": "HomeEssentials",
+      "desc": "Heat-resistant silicone, perfect for baking.",
+      "price": 699,
+      "old": 999,
+      "rating": 4.3,
+      "reviews": 47,
+      "img": "https://odo-cdn.imgix.net/catalog/product/1/7/1709810775.6171.jpeg?auto=compress,format&w=800&h=800&bg=fff&fit=fill",
+      "tags": []
+    },
+    {
+      "id": "7",
+      "name": "Measuring Cup Set (5 pcs)",
+      "brand": "Stellar Cookware",
+      "desc": "Clear markings, nestable design.",
+      "price": 399,
+      "old": 0,
+      "rating": 4.1,
+      "reviews": 30,
+      "img": "https://i.ebayimg.com/00/s/MTIwMFgxNjAw/z/7NQAAOSw6QdkMHBr/$_57.JPG?set_id=880000500F",
+      "tags": []
+    },
+    {
+      "id": "8",
+      "name": "Colander - Foldable",
+      "brand": "HomeEssentials",
+      "desc": "Space-saving, BPA-free.",
+      "price": 799,
+      "old": 1299,
+      "rating": 4,
+      "reviews": 18,
+      "img": "https://bakeware.pk/cdn/shop/products/BW1658-1.png?v=1618047284",
+      "tags": []
+    },
+    {
+      "id": "9",
+      "name": "Stainless Tongs (2pcs)",
+      "brand": "ChefLine",
+      "desc": "Locking mechanism and silicone tips.",
+      "price": 549,
+      "old": 0,
+      "rating": 4.6,
+      "reviews": 210,
+      "img": "https://www.safa.com.sa/image/cache/catalog/58052-5760x3840.jpg.webp",
+      "tags": [
+        "bestseller"
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Garlic Press",
+      "brand": "Stellar Cookware",
+      "desc": "Heavy-duty press for easy mincing.",
+      "price": 299,
+      "old": 0,
+      "rating": 4.2,
+      "reviews": 77,
+      "img": "https://kaamkicheez.pk/wp-content/uploads/2023/10/Garlic-Press.jpg",
+      "tags": []
+    },
+    {
+      "id": "11",
+      "name": "Oil & Vinegar Dispenser Set",
+      "brand": "HomeEssentials",
+      "desc": "Drip-free pourers with measurements.",
+      "price": 999,
+      "old": 1299,
+      "rating": 4.4,
+      "reviews": 91,
+      "img": "https://egedeneve.net/cdn/shop/files/il_fullxfull.6531259103_hpig.jpg?v=1736148030&width=1946",
+      "tags": []
+    },
+    {
+      "id": "12",
+      "name": "Multi-Grater",
+      "brand": "ChefLine",
+      "desc": "Interchangeable grating surfaces.",
+      "price": 799,
+      "old": 0,
+      "rating": 4.3,
+      "reviews": 41,
+      "img": "https://www.urbanpanda.lk/cdn/shop/files/download_b3eda6ec-4a68-4a81-bfec-b797910a0aab.jpg?v=1747393737",
+      "tags": []
+    }
+  ],
+  "users": [
+    {
+      "id": "1db5",
+      "name": "Obaid UR Rehman",
+      "email": "obaidkagta123@gmail.com",
+      "message": "Excellent Work!"
+    }
+  ],
+  "feed": [
+    {
+      "id": "60dc",
+      "name": "Obaid UR Rehman",
+      "email": "obaidkagta123@gmail.com",
+      "phone": "03312399624",
+      "subject": "The Shine Utensils",
+      "service": "Excellent",
+      "feedback": "Praise",
+      "yourfeedback": "I love this website"
+    }
+  ],
+  "orders": [
+    {
+      "id": "order-1764431756987",
+      "customer": {
+        "name": "Obaid UR Rehman",
+        "email": "obaid123@gmail.com",
+        "phone": "98723070397",
+        "address": "Karachi, Pakistan",
+        "payment": "COD"
+      },
+      "items": [
+        {
+          "id": 9,
+          "name": "Stainless Tongs (2pcs)",
+          "price": 549,
+          "quantity": 1
+        },
+        {
+          "id": 10,
+          "name": "Garlic Press",
+          "price": 299,
+          "quantity": 1
+        },
+        {
+          "id": 4,
+          "name": "Salt & Pepper Mill Set",
+          "price": 1599,
+          "quantity": 1
+        },
+        {
+          "id": 7,
+          "name": "Manual Citrus Juicer",
+          "price": 999,
+          "quantity": 1
+        }
+      ],
+      "total": 3446,
+      "createdAt": "2025-11-29T15:55:56.987Z"
+    },
+    {
+      "id": "order-1764431756985",
+      "customer": {
+        "name": "Obaid UR Rehman",
+        "email": "obaid123@gmail.com",
+        "phone": "98723070397",
+        "address": "Karachi, Pakistan",
+        "payment": "COD"
+      },
+      "items": [
+        {
+          "id": 9,
+          "name": "Stainless Tongs (2pcs)",
+          "price": 549,
+          "quantity": 1
+        },
+        {
+          "id": 10,
+          "name": "Garlic Press",
+          "price": 299,
+          "quantity": 1
+        },
+        {
+          "id": 4,
+          "name": "Salt & Pepper Mill Set",
+          "price": 1599,
+          "quantity": 1
+        },
+        {
+          "id": 7,
+          "name": "Manual Citrus Juicer",
+          "price": 999,
+          "quantity": 1
+        }
+      ],
+      "total": 3446,
+      "createdAt": "2025-11-29T15:55:56.986Z"
+    },
+    {
+      "id": "order-1764431958795",
+      "customer": {
+        "name": "Obaid UR Rehman",
+        "email": "ibrah123@gmail.com",
+        "phone": "9872307043",
+        "address": "Gshshs",
+        "payment": "COD"
+      },
+      "items": [
+        {
+          "id": 3,
+          "name": "Vegetable Slicer Mandoline",
+          "price": 1799,
+          "quantity": 1
+        },
+        {
+          "id": 4,
+          "name": "Glass Meal Prep Containers (5 pcs)",
+          "price": 3499,
+          "quantity": 1
+        },
+        {
+          "id": 7,
+          "name": "Electric Egg Beater",
+          "price": 1699,
+          "quantity": 1
+        }
+      ],
+      "total": 6997,
+      "createdAt": "2025-11-29T15:59:18.795Z"
+    },
+    {
+      "id": "order-1764431958796",
+      "customer": {
+        "name": "Obaid UR Rehman",
+        "email": "ibrah123@gmail.com",
+        "phone": "9872307043",
+        "address": "Gshshs",
+        "payment": "COD"
+      },
+      "items": [
+        {
+          "id": 3,
+          "name": "Vegetable Slicer Mandoline",
+          "price": 1799,
+          "quantity": 1
+        },
+        {
+          "id": 4,
+          "name": "Glass Meal Prep Containers (5 pcs)",
+          "price": 3499,
+          "quantity": 1
+        },
+        {
+          "id": 7,
+          "name": "Electric Egg Beater",
+          "price": 1699,
+          "quantity": 1
+        }
+      ],
+      "total": 6997,
+      "createdAt": "2025-11-29T15:59:18.796Z"
+    },
+    {
+      "id": "order-1764504359330",
+      "customer": {
+        "name": "Obaid UR Rehman",
+        "email": "obaid123@gmail.com",
+        "phone": "98723070397",
+        "address": "Gshshs",
+        "payment": "COD"
+      },
+      "items": [
+        {
+          "id": 11,
+          "name": "Oil & Vinegar Dispenser Set",
+          "price": 999,
+          "quantity": 1
+        },
+        {
+          "id": 3,
+          "name": "Glass Oil Spray Bottle",
+          "price": 1299,
+          "quantity": 1
+        }
+      ],
+      "total": 2298,
+      "createdAt": "2025-11-30T12:05:59.330Z"
+    },
+    {
+      "id": "order-1764504359332",
+      "customer": {
+        "name": "Obaid UR Rehman",
+        "email": "obaid123@gmail.com",
+        "phone": "98723070397",
+        "address": "Gshshs",
+        "payment": "COD"
+      },
+      "items": [
+        {
+          "id": 11,
+          "name": "Oil & Vinegar Dispenser Set",
+          "price": 999,
+          "quantity": 1
+        },
+        {
+          "id": 3,
+          "name": "Glass Oil Spray Bottle",
+          "price": 1299,
+          "quantity": 1
+        }
+      ],
+      "total": 2298,
+      "createdAt": "2025-11-30T12:05:59.332Z"
+    },
+    {
+      "id": "order-1764681305986",
+      "customer": {
+        "name": "Obaid UR Rehman",
+        "email": "obaid@gmail.com",
+        "phone": "5235",
+        "address": "Gshshs\nGrggdbd",
+        "payment": "COD"
+      },
+      "items": [
+        {
+          "id": 7,
+          "name": "Measuring Cup Set (5 pcs)",
+          "price": 399,
+          "quantity": 1
+        },
+        {
+          "id": 8,
+          "name": "Colander - Foldable",
+          "price": 799,
+          "quantity": 1
+        },
+        {
+          "id": 6,
+          "name": "Silicone Spatula Set",
+          "price": 699,
+          "quantity": 1
+        }
+      ],
+      "total": 1897,
+      "createdAt": "2025-12-02T13:15:05.986Z"
+    },
+    {
+      "id": "order-1764681305987",
+      "customer": {
+        "name": "Obaid UR Rehman",
+        "email": "obaid@gmail.com",
+        "phone": "5235",
+        "address": "Gshshs\nGrggdbd",
+        "payment": "COD"
+      },
+      "items": [
+        {
+          "id": 7,
+          "name": "Measuring Cup Set (5 pcs)",
+          "price": 399,
+          "quantity": 1
+        },
+        {
+          "id": 8,
+          "name": "Colander - Foldable",
+          "price": 799,
+          "quantity": 1
+        },
+        {
+          "id": 6,
+          "name": "Silicone Spatula Set",
+          "price": 699,
+          "quantity": 1
+        }
+      ],
+      "total": 1897,
+      "createdAt": "2025-12-02T13:15:05.987Z"
+    }
+  ]
+}

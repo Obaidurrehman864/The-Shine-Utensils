@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About – Shine Utensils</title>
+
+
+<style>
+:root{
+    --gold:#d4aa4c;
+    --bg:#000;
+    --text:#fff;
+    --muted:#ccc;
+}
+
+
+/*  NAVBAR CONTAINER */
+.navbar {
+  background: #000; 
+  padding: 10px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  /*  100% working sticky */
+  position: sticky !important;
+  top: 0 !important;
+  left: 0;
+  z-index: 9999 !important;
+
+  box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+}
+
+/*  LOGO + BRAND */
+.nav-left,
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo,
+.logo-section img {
+  height: 70px;
+  width: auto;
+  object-fit: contain;
+}
+
+/*  BRAND NAME */
+.brand-name {
+  color: #d4aa4c;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/*  NAV LINKS */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 22px;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  padding: 6px 4px;
+  font-weight: 500;
+
+  position: relative;
+  transition: 0.3s ease;
+}
+
+/*  HOVER EFFECT */
+.nav-links li a:hover {
+  color: #d4aa4c;
+}
+
+/*  ACTIVE PAGE STYLE */
+.nav-links li a.active {
+  color: #d4aa4c;
+  font-weight: 700;
+}
+
+.nav-links li a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #d4aa4c;
+  border-radius: 5px;
+}
+
+/*  OPTIONAL: MOBILE RESPONSIVENESS (If needed later) */
+
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+  }
+}
+
+/* Global */
+body{
+    margin:0;
+    background:var(--bg);
+    font-family:Arial, sans-serif;
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+section{
+    padding:80px 10%;
+}
+
+/* Smooth Fade Animation */
+.fade-up{
+    opacity:0;
+    transform:translateY(25px);
+    animation:fadeUp 1s forwards;
+}
+@keyframes fadeUp{
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* HERO SECTION */
+.hero{
+    background:url('https://www.oppoliahome.com/wp-content/uploads/2023/06/modern-matte-black-kitchen-cabinets-obk22-dark-1024.webp') center/cover no-repeat;
+    position:relative;
+    padding:200px 10%;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.7);
+}
+
+.hero-content{
+    position:relative;
+    z-index:1;
+    max-width:700px;
+}
+
+.hero h1{
+    font-size:48px;
+    color:var(--gold);
+    margin-bottom:20px;
+}
+
+.hero p{
+    color:var(--muted);
+    line-height:1.7;
+    font-size:16px;
+}
+
+/* BRAND STORY SECTION */
+.section-title{
+    font-size:34px;
+    color:var(--gold);
+    margin-bottom:15px;
+    position:relative;
+}
+
+.section-title::after{
+    content:"";
+    width:70px;
+    height:3px;
+    background:var(--gold);
+    position:absolute;
+    bottom:-8px;
+    left:0;
+    border-radius:50px;
+}
+
+.story-text{
+    color:var(--muted);
+    font-size:16px;
+    line-height:1.8;
+    max-width:850px;
+}
+
+/* FEATURE BOXES*/
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:30px;
+    margin-top:40px;
+}
+
+.feature-box{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:12px;
+    overflow:hidden;
+    transition:0.3s;
+    position:relative;
+}
+
+.feature-box:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 15px rgba(212,170,76,0.35);
+}
+
+.feature-box img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.feature-box h3{
+    padding:15px;
+    color:var(--gold);
+}
+
+.feature-box p{
+    padding:0 15px 20px;
+    color:var(--muted);
+    font-size:14px;
+}
+
+/* TEAM SECTION */
+.team-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
+    gap:35px;
+    margin-top:40px;
+}
+
+.team-card{
+    text-align:center;
+    padding:25px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:16px;
+    transition:0.3s;
+}
+
+.team-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 20px rgba(212,170,76,0.35);
+}
+
+.team-card img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:50%;
+    border:3px solid var(--gold);
+    margin-bottom:15px;
+}
+
+.team-card h4{
+    margin:5px 0;
+    color:var(--gold);
+}
+
+.team-card p{
+    color:var(--muted);
+    font-size:14px;
+}
+
+/* SCROLL ANIMATION */
+.reveal{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s ease;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+
+/*  FOOTER */
+.main-footer {
+  background: black;
+  color: white;
+  padding: 50px 40px 20px;
+  margin-top: 60px;
+  border-top: 3px solid #d4aa4c;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* Footer Columns */
+.footer-col h4 {
+  color: #d4aa4c;
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Logo Section */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo img {
+  height: 60px;
+}
+
+.footer-logo h3 {
+  color: #d4aa4c;
+  font-weight: bold;
+  margin: 0;
+}
+
+.footer-col p {
+  font-size: 14px;
+  color: #ccc;
+}
+
+/* Links */
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 8px;
+}
+
+.footer-col ul li a {
+  color: #ccc;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #d4aa4c;
+}
+</style>
+
+</head>
+<body>
+
+
+    <!-- Header -->
+ <nav class="navbar">
+  <div class="nav-left">
+    <img src="./Images/logo final.png" class="logo" alt="Shine Utensils Logo">
+    <span class="brand-name">Shine Utensils</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a class="active" href="index.html">Home</a></li>
+    <li><a href="product.html">Products</a></li>
+    <li><a href="offers2.html">Offers</a></li>
+    <li><a href="specifications.html">Specifications</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="branches.html">Branches</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+    <li><a href="feedback.html">Feedback</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero fade-up">
+  <div class="hero-content">
+      <h1>About Shine Utensils</h1>
+      <p>
+          Shine Utensils is built on a simple vision — to bring elegance, durability, 
+          and premium craftsmanship to every modern kitchen. Our dedication to quality 
+          and timeless design has made us a trusted name for users who value refinement 
+          and top-tier performance in their daily cooking experience.
+      </p>
+  </div>
+</section>
+
+<!-- BRAND STORY -->
+<section class="reveal">
+    <h2 class="section-title">Our Story</h2>
+    <p class="story-text">
+        At Shine Utensils, we believe kitchen tools should not only perform flawlessly, 
+        but also elevate the beauty of your home. Our journey began with the goal of creating 
+        utensils that combine luxury aesthetics with long-lasting reliability.  
+        From polished stainless steel finishes to ergonomic design, every product is made 
+        with attention to detail and passion for perfection.
+        <br><br>
+        With years of refinement and customer trust, Shine Utensils now stands as a symbol 
+        of premium quality and modern craftsmanship.
+    </p>
+
+    <!-- Feature Boxes -->
+    <div class="features reveal">
+        <div class="feature-box">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt7RkH5IVBify7iOzDzNokNGzYsymacqPRsA&s">
+            <h3>Premium Crafting</h3>
+            <p>Each utensil is forged with precision and tested for long-lasting durability.</p>
+        </div>
+
+        <div class="feature-box">
+            <img src="https://images.stockcake.com/public/e/8/e/e8eaaa9c-63de-4629-ac68-d4481806f68c_large/modern-kitchen-tools-stockcake.jpg">
+            <h3>Modern Designs</h3>
+            <p>Created to add luxury and elegance to your cooking space.</p>
+        </div>
+
+        <div class="feature-box">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr0Lbfqzp8so9T-Fgaz7498JvSMHD6rrSmbA&s">
+            <h3>Trusted Quality</h3>
+            <p>Our products meet strict quality standards before reaching your kitchen.</p>
+        </div>
+    </div>
+</section>
+
+<!-- TEAM SECTION -->
+<section class="reveal">
+    <h2 class="section-title">Our Team</h2>
+
+    <div class="team-grid">
+        <div class="team-card">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg">
+            <h4>Obaid UR Rehman</h4>
+            <p></p>
+        </div>
+
+        <div class="team-card">
+            <img src="https://randomuser.me/api/portraits/men/22.jpg">
+            <h4>Saad Ahmed Khan</h4>
+            <p></p>
+        </div>
+
+        <div class="team-card">
+            <img src="https://randomuser.me/api/portraits/men/45.jpg">
+            <h4>Syed Ibrahim</h4>
+            <p></p>
+        </div>
+
+        <div class="team-card">
+            <img src="https://randomuser.me/api/portraits/women/72.jpg">
+            <h4>Ayesha</h4>
+            <p></p>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+  <section class="newsletter fade-in" style="max-width:1200px;margin:40px auto;padding:36px;border-radius:18px;background:linear-gradient(180deg, rgba(212,170,76,0.08), rgba(0,0,0,0.35));border:1px solid rgba(212,170,76,0.12);display:flex;flex-direction:column;align-items:center;gap:24px;">
+    <h2 style="color:var(--card-bg);font-size:28px;margin:0;">Subscribe to Our Newsletter</h2>
+    <p style="color:rgba(255,255,255,0.8);text-align:center;max-width:600px;margin:0;">
+      Get exclusive updates on new products, limited offers, and top-rated utensils delivered straight to your inbox.
+    </p>
+    <form class="newsletter-form" style="display:flex;gap:12px;width:100%;max-width:600px;">
+      <input type="email" placeholder="Enter your email address" style="flex:1;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);color:#fff;outline:none;font-size:14px;" required>
+      <button type="submit" style="padding:12px 20px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));border:none;color:black;background-color: #d4aa4c; font-weight:700;cursor:pointer;">Subscribe</button>
+    </form>
+  </section>
+
+  </footer>
+<!--  FOOTER -->
+<footer class="main-footer">
+  <div class="footer-container">
+
+    <!-- Column 1: Logo -->
+    <div class="footer-col">
+      <div class="footer-logo">
+        <img src="./Images/logo final.png" alt="Shine Utensils Logo">
+        <h3>Shine Utensils</h3>
+      </div>
+      <p>Premium quality utensils trusted since 1995. Bringing durability, elegance, and value to every home.</p>
+    </div>
+
+    <!-- Column 2: Quick Links -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="https://www.facebook.com/">Facebook</a></li>
+        <li><a href="https://www.instagram.com/">Instagram</a></li>
+        <li><a href="https://x.com/">Twitter</a></li>
+        <li><a href="login.html">Login / Sign Up</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Contact Info -->
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <p> Main Market, Your City</p>
+      <p> +92-XXX-XXXXXXX</p>
+      <p> info@shineutensils.com</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Shine Utensils — All Rights Reserved</p>
+  </div>
+</footer>
+
+<script>
+// Reveal Animations
+window.addEventListener("scroll",()=>{
+    document.querySelectorAll(".reveal").forEach(el=>{
+        const top = el.getBoundingClientRect().top;
+        if(top < window.innerHeight - 80){
+            el.classList.add("active");
+        }
+    });
+});
+</script>
+
+</body>
+</html>

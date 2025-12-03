@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+
+<style>
+    :root{
+  --gold:#d4aa4c;
+  --gold-dark:#b18b34;
+  --bg:#000;
+  --panel: rgba(255,255,255,0.03);
+  --muted: #cfcfcf;
+  --card-bg: #0f0f0f;
+  --radius:12px;
+  --max:1200px;
+  --gap:18px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+
+/* NAVBAR CONTAINER */
+.navbar {
+  background: #000; 
+  padding: 10px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  /* 100% working sticky */
+  position: sticky !important;
+  top: 0 !important;
+  left: 0;
+  z-index: 9999 !important;
+
+  box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+}
+
+/* LOGO + BRAND */
+.nav-left,
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo,
+.logo-section img {
+  height: 70px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* BRAND NAME */
+.brand-name {
+  color: #d4aa4c;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* NAV LINKS */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 22px;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  padding: 6px 4px;
+  font-weight: 500;
+
+  position: relative;
+  transition: 0.3s ease;
+}
+
+/* HOVER EFFECT */
+.nav-links li a:hover {
+  color: #d4aa4c;
+}
+
+/* ACTIVE PAGE STYLE */
+.nav-links li a.active {
+  color: #d4aa4c;
+  font-weight: 700;
+}
+
+.nav-links li a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #d4aa4c;
+  border-radius: 5px;
+}
+
+/* OPTIONAL: MOBILE RESPONSIVENESS (If needed later) */
+
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+  }
+}
+
+/* Page layout - content only (no header/footer) */
+body { background:var(--bg); color:#fff; margin:0; padding:0; }
+
+/* Hero container */
+.cmp-hero { padding:36px 20px; display:flex; justify-content:center; }
+.cmp-inner { width:100%; max-width:var(--max); }
+
+.cmp-inner h1 {
+  color:var(--gold);
+  margin:0 0 8px 0;
+  font-size:28px;
+}
+.cmp-inner .lead { color:var(--muted); margin:0 0 20px 0; }
+
+/* Selectors row */
+.selectors {
+  display:flex;
+  gap:16px;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.select-wrap { display:flex; flex-direction:column; gap:8px; min-width:220px; }
+.select-wrap label { color:var(--muted); font-size:13px; }
+
+/* selects and button */
+.prod-select {
+  padding:10px 12px;
+  border-radius:10px;
+  background:var(--card-bg);
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.06);
+  outline:none;
+  appearance:none;
+}
+.btn-compare {
+  background: linear-gradient(135deg,var(--gold),var(--gold-dark));
+  color:#000;
+  border:none;
+  padding:11px 18px;
+  border-radius:10px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* Compare area */
+.compare-area { margin-top:18px; background:var(--panel); padding:18px; border-radius:14px; border:1px solid rgba(212,170,76,0.08); }
+.hidden { display:none; }
+
+/* Cards row (images + quick info) */
+.cards-row {
+  display:grid;
+  grid-template-columns: repeat(3,1fr);
+  gap:12px;
+  margin-bottom:18px;
+}
+@media(max-width:900px){ .cards-row { grid-template-columns: 1fr; } }
+
+.card {
+  background: linear-gradient(180deg,#0b0b0b,#111);
+  border-radius:12px;
+  padding:14px;
+  border:1px solid rgba(255,255,255,0.04);
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.card .thumb {
+  width:100px; height:78px; border-radius:8px; overflow:hidden; background:#222; display:flex; align-items:center; justify-content:center;
+}
+.card .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.card .info { flex:1; }
+.card .info h4 { margin:0; font-size:15px; color:var(--gold); }
+.card .info p { margin:4px 0 0 0; color:var(--muted); font-size:13px; }
+
+/* Comparison table */
+.table-wrap { overflow:auto; }
+.cmp-table { width:100%; border-collapse:collapse; min-width:780px; }
+.cmp-table th, .cmp-table td {
+  padding:12px 14px;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  text-align:left; vertical-align:middle;
+}
+.cmp-table thead th {
+  color:var(--gold);
+  border-bottom:2px solid rgba(212,170,76,0.18);
+  text-transform:uppercase;
+  font-size:13px;
+}
+.cmp-table tbody tr:hover { background: rgba(212,170,76,0.04); }
+
+.feature-name { color:var(--muted); width:220px; }
+
+/* Value badges */
+.badge-best { background: linear-gradient(90deg,var(--gold),var(--gold-dark)); color:#000; padding:6px 8px; border-radius:8px; font-weight:700; display:inline-block; }
+.badge-yes { color:var(--gold); font-weight:700; }
+.badge-no { color:#c34a4a; font-weight:700; }
+
+/* Verdict */
+.verdict { margin-top:14px; padding:12px; border-radius:10px; background:rgba(255,255,255,0.02); color:var(--muted); }
+
+/* small responsive */
+@media(max-width:640px){
+  .select-wrap { min-width:100%; }
+  .selectors { gap:10px; }
+  .cmp-inner h1 { font-size:22px; }
+  .feature-name { width:140px; }
+}
+
+
+/* FOOTER */
+.main-footer {
+  background: black;
+  color: white;
+  padding: 50px 40px 20px;
+  margin-top: 60px;
+  border-top: 3px solid #d4aa4c;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* Footer Columns */
+.footer-col h4 {
+  color: #d4aa4c;
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Logo Section */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo img {
+  height: 60px;
+}
+
+.footer-logo h3 {
+  color: #d4aa4c;
+  font-weight: bold;
+  margin: 0;
+}
+
+.footer-col p {
+  font-size: 14px;
+  color: #ccc;
+}
+
+/* Links */
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 8px;
+}
+
+.footer-col ul li a {
+  color: #ccc;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #d4aa4c;
+}
+
+</style>
+<body>
+    <!-- Header -->
+ <nav class="navbar">
+  <div class="nav-left">
+    <img src="./Images/logo final.png" class="logo" alt="Shine Utensils Logo">
+    <span class="brand-name">Shine Utensils</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a class="active" href="index.html">Home</a></li>
+    <li><a href="product.html">Products</a></li>
+    <li><a href="offers2.html">Offers</a></li>
+    <li><a href="specifications.html">Specifications</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="branches.html">Branches</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+    <li><a href="feedback.html">Feedback</a></li>
+  </ul>
+</nav>
+
+    <!-- Comparison Page (content only) -->
+<section class="cmp-hero">
+  <div class="cmp-inner">
+    <h1>Compare Products</h1>
+    <p class="lead">Select up to three products and compare specs side-by-side to find the best fit for your kitchen.</p>
+
+    <div class="selectors">
+      <div class="select-wrap">
+        <label>Select Product 1</label>
+        <select id="p1" class="prod-select"></select>
+      </div>
+      <div class="select-wrap">
+        <label>Select Product 2</label>
+        <select id="p2" class="prod-select"></select>
+      </div>
+      <div class="select-wrap">
+        <label>Select Product 3</label>
+        <select id="p3" class="prod-select"></select>
+      </div>
+
+      <div style="align-self:end">
+        <button id="compareBtn" class="btn-compare">Compare</button>
+      </div>
+    </div>
+
+    <div id="compareArea" class="compare-area hidden" aria-live="polite">
+      <div class="cards-row" id="cardsRow"></div>
+
+      <div class="table-wrap">
+        <table class="cmp-table" id="cmpTable" role="table" aria-label="Product comparison table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th id="col1">Product 1</th>
+              <th id="col2">Product 2</th>
+              <th id="col3">Product 3</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="verdict" id="verdict"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter Section -->
+  <section class="newsletter fade-in" style="max-width:1200px;margin:40px auto;padding:36px;border-radius:18px;background:linear-gradient(180deg, rgba(212,170,76,0.08), rgba(0,0,0,0.35));border:1px solid rgba(212,170,76,0.12);display:flex;flex-direction:column;align-items:center;gap:24px;">
+    <h2 style="color:white;font-size:28px;margin:0;">Subscribe to Our Newsletter</h2>
+    <p style="color:rgba(255,255,255,0.8);text-align:center;max-width:600px;margin:0;">
+      Get exclusive updates on new products, limited offers, and top-rated utensils delivered straight to your inbox.
+    </p>
+    <form class="newsletter-form" style="display:flex;gap:12px;width:100%;max-width:600px;">
+      <input type="email" placeholder="Enter your email address" style="flex:1;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);color:#fff;outline:none;font-size:14px;" required>
+      <button type="submit" style="padding:12px 20px;border-radius:12px;background-color: #d4aa4c !important; background:linear-gradient(135deg,var(--accent),var(--accent-dark));border:none;color:#000;font-weight:700;cursor:pointer;">Subscribe</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+<footer class="main-footer">
+  <div class="footer-container">
+
+    <!-- Column 1: Logo -->
+    <div class="footer-col">
+      <div class="footer-logo">
+        <img src="./Images/logo final.png" alt="Shine Utensils Logo">
+        <h3>Shine Utensils</h3>
+      </div>
+      <p>Premium quality utensils trusted since 1995. Bringing durability, elegance, and value to every home.</p>
+    </div>
+
+    <!-- Column 2: Quick Links -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="https://www.facebook.com/">Facebook</a></li>
+        <li><a href="https://www.instagram.com/">Instagram</a></li>
+        <li><a href="https://x.com/">Twitter</a></li>
+        <li><a href="login.html">Login / Sign Up</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Contact Info -->
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <p> Main Market, Your City</p>
+      <p> +92-XXX-XXXXXXX</p>
+      <p> info@shineutensils.com</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Shine Utensils — All Rights Reserved</p>
+  </div>
+</footer>
+
+<!-- Include script tag that points to the JS block (or paste the JS below this file) -->
+<script>
+    /* Put this in comparison.js (or paste in a <script> right after the HTML if you prefer) */
+
+/* Sample product data — replace images with your /Images/... paths */
+const PRODUCTS = [
+  {
+    id: 'p1',
+    name: 'Stainless Fry Pan 26cm',
+    img: './Images/pan.jpg',
+    material: 'Stainless Steel (304)',
+    size: '26 cm',
+    weight_g: 850,
+    coating: 'No',
+    induction: 'Yes',
+    warranty: '12 months',
+    price: 3200,
+    rating: 4.7,
+    desc: 'Mirror finish, high gauge'
+  },
+  {
+    id: 'p2',
+    name: 'Non-Stick Tawa 28cm',
+    img: './Images/Non-Stick Tawa.jpg',
+    material: 'Aluminium + Non-stick',
+    size: '28 cm',
+    weight_g: 720,
+    coating: '5-layer PTFE-free',
+    induction: 'No',
+    warranty: '6 months',
+    price: 2100,
+    rating: 4.4,
+    desc: 'PTFE-free coating, even heat'
+  },
+  {
+    id: 'p3',
+    name: 'Handcrafted Copper Jug',
+    img: './Images/Copper Water Jug 2.jpg',
+    material: 'Pure Copper (lined)',
+    size: '1.5 L',
+    weight_g: 950,
+    coating: 'Tin-lined',
+    induction: 'No',
+    warranty: '6 months',
+    price: 4500,
+    rating: 4.8,
+    desc: 'Polished finish, food-safe lining'
+  },
+  {
+    id: 'p4',
+    name: '5-Piece Cookware Set',
+    img: './Images/Cookware Set 5 Piece.avif',
+    material: 'Mixed (SS / Non-stick)',
+    size: 'Set',
+    weight_g: 4200,
+    coating: 'Mixed',
+    induction: 'Partial',
+    warranty: '12 months',
+    price: 8900,
+    rating: 4.6,
+    desc: 'Assorted sizes, starter kit'
+  },
+  {
+    id: 'p5',
+    name: 'Silicone Spatula Set',
+    img: './Images/Stainless Steel Fry Pan.webp',
+    material: 'Silicone / Plastic',
+    size: 'Set',
+    weight_g: 180,
+    coating: 'N/A',
+    induction: 'N/A',
+    warranty: '6 months',
+    price: 699,
+    rating: 4.3,
+    desc: 'Heat-resistant silicone'
+  }
+];
+
+/* Fill selects */
+function populateSelects(){
+  const selIds = ['p1','p2','p3'];
+  selIds.forEach(id=>{
+    const sel = document.getElementById(id);
+    // add placeholder option
+    sel.innerHTML = `<option value="">— Select —</option>` + PRODUCTS.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+  });
+}
+
+/* Helper: get product by id */
+function getProduct(id){
+  return PRODUCTS.find(p=>p.id === id);
+}
+
+/* Render small product cards (top row) */
+function renderCards(selected){
+  const container = document.getElementById('cardsRow');
+  container.innerHTML = '';
+  // show filled columns for up to 3
+  for(let i=0;i<3;i++){
+    const prod = selected[i];
+    if(!prod){
+      // show empty placeholder
+      const empty = document.createElement('div');
+      empty.className = 'card';
+      empty.innerHTML = `<div class="thumb"></div><div class="info"><h4 class="muted">No product</h4><p class="muted">Choose from dropdown</p></div>`;
+      container.appendChild(empty);
+      continue;
+    }
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.innerHTML = `
+      <div class="thumb"><img src="${prod.img}" alt="${prod.name}"></div>
+      <div class="info">
+        <h4>${prod.name}</h4>
+        <p>${prod.desc}</p>
+      </div>
+    `;
+    container.appendChild(el);
+  }
+}
+
+/* Compare logic: pick "best" per row and mark with badge-best */
+function renderComparison(selected){
+  const tableBody = document.querySelector('#cmpTable tbody');
+  tableBody.innerHTML = '';
+
+  const features = [
+    {key:'material', label:'Material', type:'text'},
+    {key:'size', label:'Size', type:'text'},
+    {key:'weight_g', label:'Weight (g)', type:'number', better:'lower'},
+    {key:'coating', label:'Coating', type:'text'},
+    {key:'induction', label:'Induction Ready', type:'yesno', better:'yes'},
+    {key:'warranty', label:'Warranty', type:'text'},
+    {key:'price', label:'Price (Rs)', type:'number', better:'lower'},
+    {key:'rating', label:'Rating', type:'number', better:'higher'}
+  ];
+
+  // Build rows
+  features.forEach(f=>{
+    const tr = document.createElement('tr');
+    const th = document.createElement('th');
+    th.className = 'feature-name';
+    th.textContent = f.label;
+    tr.appendChild(th);
+
+    // compute best index if numeric or yesno
+    let bestIdx = -1;
+    if(f.type === 'number'){
+      const vals = selected.map(s => s? Number(s[f.key]) : null);
+      // ignore nulls
+      const valid = vals.map((v,i)=> ({v,i})).filter(x=>x.v !== null && !isNaN(x.v));
+      if(valid.length){
+        if(f.better === 'lower') valid.sort((a,b)=>a.v - b.v);
+        else valid.sort((a,b)=>b.v - a.v);
+        bestIdx = valid[0].i;
+      }
+    } else if(f.type === 'yesno'){
+      const vals = selected.map(s => s? (s[f.key] && s[f.key].toString().toLowerCase().startsWith('y') ? 1 : 0) : null);
+      const valid = vals.map((v,i)=> ({v,i})).filter(x=>x.v !== null);
+      if(valid.length){
+        // best is 1
+        const pos = valid.find(x=>x.v === 1);
+        bestIdx = pos ? pos.i : -1;
+      }
+    }
+
+    // fill 3 columns
+    for(let i=0;i<3;i++){
+      const td = document.createElement('td');
+      const p = selected[i];
+      let val = '--';
+      if(p){
+        if(f.type === 'number'){
+          val = p[f.key] !== undefined ? p[f.key] : '--';
+        } else if(f.type === 'yesno'){
+          const v = p[f.key];
+          val = (v && v.toString().toLowerCase().startsWith('y')) ? `<span class="badge-yes">Yes</span>` : `<span class="badge-no">No</span>`;
+        } else {
+          val = p[f.key] !== undefined ? p[f.key] : '--';
+        }
+      }
+      // highlight best
+      if(i === bestIdx){
+        // wrap numeric/text with badge for best
+        if(f.type === 'number' || f.type === 'text'){
+          td.innerHTML = `<span class="badge-best">${val}</span>`;
+        } else {
+          td.innerHTML = val;
+        }
+      } else {
+        td.innerHTML = val;
+      }
+      tr.appendChild(td);
+    }
+
+    tableBody.appendChild(tr);
+  });
+
+  // verdict: simple recommendation logic
+  const verdictEl = document.getElementById('verdict');
+  const priced = selected.map(p => p? p.price : Infinity);
+  const ratings = selected.map(p => p? p.rating : -1);
+  const cheapestIdx = priced.indexOf(Math.min(...priced));
+  const bestRatingIdx = ratings.indexOf(Math.max(...ratings));
+
+  let verdictText = 'No clear recommendation.';
+  if(cheapestIdx === bestRatingIdx && cheapestIdx !== -1 && cheapestIdx !== undefined){
+    verdictText = `Recommendation: <strong>${selected[cheapestIdx].name}</strong> — Best value with great rating.`;
+  } else if(bestRatingIdx !== -1){
+    verdictText = `Recommendation: <strong>${selected[bestRatingIdx].name}</strong> — Highest rated.`;
+  } else if(cheapestIdx !== -1){
+    verdictText = `Recommendation: <strong>${selected[cheapestIdx].name}</strong> — Most affordable option.`;
+  }
+  verdictEl.innerHTML = verdictText;
+}
+
+/* On Compare click */
+document.addEventListener('DOMContentLoaded', ()=>{
+  populateSelects();
+
+  document.getElementById('compareBtn').addEventListener('click', ()=> {
+    const ids = [
+      document.getElementById('p1').value,
+      document.getElementById('p2').value,
+      document.getElementById('p3').value
+    ];
+    // build selected product objects (or null)
+    const selected = ids.map(id => id ? getProduct(id) : null);
+
+    // show compare area
+    document.getElementById('compareArea').classList.remove('hidden');
+
+    // render cards and table
+    renderCards(selected);
+    renderComparison(selected);
+  });
+});
+
+</script>
+    
+</body>
+</html>

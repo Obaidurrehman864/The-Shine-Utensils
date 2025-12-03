@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<style>
+    :root {
+      --gold: #d4aa4c;
+      --bg: #000;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ===== CONTACT SECTION ===== */
+    .contact-section {
+      padding: 60px 10%;
+      background-color: black;
+    }
+
+    .contact-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .contact-info {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .contact-info h2 {
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .contact-info p {
+      color: #ccc;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+      font-size: 15px;
+      color: #eee;
+    }
+
+    .info-item i {
+      color: var(--gold);
+    }
+
+    .social-links {
+      margin-top: 20px;
+    }
+
+    .social-links a {
+      color: white;
+      text-decoration: none;
+      margin-right: 15px;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    .social-links a:hover {
+      color: var(--gold);
+    }
+
+    .contact-form {
+      flex: 1;
+      min-width: 320px;
+      background-color: #111;
+      padding: 25px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .contact-form h3 {
+      color: var(--gold);
+      margin-bottom: 15px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 6px;
+      background: #222;
+      color: white;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border: 1px solid var(--gold);
+    }
+
+    .contact-form button {
+      background-color: var(--gold);
+      color: black;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .contact-form button:hover {
+      background-color: #f1c75a;
+    }
+
+   
+/* FOOTER */
+.main-footer {
+  background: black;
+  color: white;
+  padding: 50px 40px 20px;
+  margin-top: 60px;
+  border-top: 3px solid #d4aa4c;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* Footer Columns */
+.footer-col h4 {
+  color: #d4aa4c;
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Logo Section */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo img {
+  height: 60px;
+}
+
+.footer-logo h3 {
+  color: #d4aa4c;
+  font-weight: bold;
+  margin: 0;
+}
+
+.footer-col p {
+  font-size: 14px;
+  color: #ccc;
+}
+
+/* Links */
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 8px;
+}
+
+.footer-col ul li a {
+  color: #ccc;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #d4aa4c;
+}
+  </style>
+<body>
+
+    <!-- Header -->
+ <nav class="navbar">
+  <div class="nav-left">
+    <img src="./Images/logo final.png" class="logo" alt="Shine Utensils Logo">
+    <span class="brand-name">Shine Utensils</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a class="active" href="index.html">Home</a></li>
+    <li><a href="product.html">Products</a></li>
+    <!-- <li><a href="userinfoview.html">view</a></li> -->
+    <li><a href="offers2.html">Offers</a></li>
+    <li><a href="specifications.html">Specifications</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="branches.html">Branches</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+    <li><a href="feedback.html">Feedback</a></li>
+  </ul>
+</nav>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact-section">
+    <div class="contact-container">
+      <div class="contact-info">
+        <h2>Get in Touch</h2>
+        <p>We'd love to hear from you! Whether you have a question, suggestion, or feedback — reach out anytime.</p>
+
+        <div class="info-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>123 Main Street, Karachi, Pakistan</span>
+        </div>
+        <div class="info-item">
+          <i class="fa-solid fa-phone"></i>
+          <span>+92 300 1234567</span>
+        </div>
+        <div class="info-item">
+          <i class="fa-solid fa-envelope"></i>
+          <span>support@shineutensils.com</span>
+        </div>
+
+        <div class="social-links">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+      </div>
+
+      <form class="contact-form" id="myForm">
+        <h3>Send us a Message</h3>
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea rows="5" id="msg" placeholder="Your Message" required></textarea>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </section>
+
+ <!-- Newsletter Section -->
+  <section class="newsletter fade-in" style="max-width:1200px;margin:40px auto;padding:36px;border-radius:18px;background:linear-gradient(180deg, rgba(212,170,76,0.08), rgba(0,0,0,0.35));border:1px solid rgba(212,170,76,0.12);display:flex;flex-direction:column;align-items:center;gap:24px;">
+    <h2 style="color:var(--card-bg);font-size:28px;margin:0;">Subscribe to Our Newsletter</h2>
+    <p style="color:rgba(255,255,255,0.8);text-align:center;max-width:600px;margin:0;">
+      Get exclusive updates on new products, limited offers, and top-rated utensils delivered straight to your inbox.
+    </p>
+    <form class="newsletter-form" style="display:flex;gap:12px;width:100%;max-width:600px;">
+      <input type="email" placeholder="Enter your email address" style="flex:1;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);color:#fff;outline:none;font-size:14px;" required>
+      <button type="submit" style="padding:12px 20px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));border:none;background-color: #d4aa4c; color:#000;font-weight:700;cursor:pointer;">Subscribe</button>
+    </form>
+  </section>
+
+  </footer>
+<!--  FOOTER -->
+<footer class="main-footer">
+  <div class="footer-container">
+
+    <!-- Column 1: Logo -->
+    <div class="footer-col">
+      <div class="footer-logo">
+        <img src="./Images/logo final.png" alt="Shine Utensils Logo">
+        <h3>Shine Utensils</h3>
+      </div>
+      <p>Premium quality utensils trusted since 1995. Bringing durability, elegance, and value to every home.</p>
+    </div>
+
+    <!-- Column 2: Quick Links -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="https://www.facebook.com/">Facebook</a></li>
+        <li><a href="https://www.instagram.com/">Instagram</a></li>
+        <li><a href="https://x.com/">Twitter</a></li>
+        <li><a href="login.html">Login / Sign Up</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Contact Info -->
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <p> Main Market, Your City</p>
+      <p> +92-XXX-XXXXXXX</p>
+      <p> info@shineutensils.com</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Shine Utensils — All Rights Reserved</p>
+  </div>
+</footer>
+</body>
+
+<script>
+    $("#myForm").submit(function(e){
+        e.preventDefault();
+
+        const userObj = {
+            name: $("#name").val(),
+            email: $("#email").val(),
+            message: $("#msg").val()
+        };
+
+        $.ajax({
+            url:"http://localhost:3000/users/",
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(userObj),
+            success: function(data){
+                alert("Thank You For Contacting US!");
+                console.log(data);
+            },
+            error: function(err){
+                alert("Error Adding Record!");
+                console.error(err);
+            }
+        });
+    });
+</script>
+</html>

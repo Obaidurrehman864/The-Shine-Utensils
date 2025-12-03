@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shine Utensils - Login / Signup</title>
+    <style>
+        :root {
+    --gold: #d4aa4c;
+    --dark: #000;
+    --white: #fff;
+}
+
+/* MAIN */
+body {
+    background: var(--dark);
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* MAIN CONTAINER */
+.container {
+    background: #111;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(212,170,76,0.3);
+    position: relative;
+    overflow: hidden;
+    width: 900px;
+    max-width: 100%;
+    min-height: 520px;
+}
+
+/* FORM CONTAINER */
+.form-container {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    transition: all 0.6s ease-in-out;
+}
+
+/* SIGN UP */
+.sign-up-container {
+    left: 0;
+    width: 50%;
+    opacity: 0;
+    z-index: 1;
+}
+
+/* SIGN IN */
+.sign-in-container {
+    left: 0;
+    width: 50%;
+    z-index: 2;
+}
+
+/* FORM */
+form {
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    padding: 0 50px;
+    height: 100%;
+    justify-content: center;
+    color: var(--gold);
+}
+
+form h1 {
+    font-size: 32px;
+}
+
+form input {
+    background: #222;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    color: var(--white);
+}
+
+form a {
+    color: #ccc;
+    font-size: 12px;
+    margin: 10px 0;
+}
+
+/* BUTTONS */
+button {
+    border-radius: 20px;
+    border: none;
+    padding: 12px 40px;
+    background-color: var(--gold);
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #b48a38;
+}
+
+button.ghost {
+    background: transparent;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+}
+
+/* OVERLAY (RIGHT PANEL) */
+.overlay-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    transition: transform 0.6s ease-in-out;
+    z-index: 100;
+}
+
+.overlay {
+    background: linear-gradient(135deg, #d4aa4c, #8f6b26);
+    background-size: cover;
+    color: var(--white);
+    position: relative;
+    left: -100%;
+    height: 100%;
+    width: 200%;
+    transform: translateX(0);
+    transition: transform 0.6s ease-in-out;
+}
+
+/* PANEL TEXT */
+.overlay-panel {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    text-align: center;
+    width: 50%;
+    height: 100%;
+}
+
+.overlay-right {
+    right: 0;
+}
+
+.overlay-left {
+    left: 0;
+    transform: translateX(-20%);
+}
+
+/* ANIMATION HANDLERS */
+.container.right-panel-active .sign-in-container {
+    transform: translateX(100%);
+}
+
+.container.right-panel-active .sign-up-container {
+    transform: translateX(100%);
+    opacity: 1;
+    z-index: 5;
+}
+
+.container.right-panel-active .overlay {
+    transform: translateX(50%);
+}
+
+.container.right-panel-active .overlay-left {
+    transform: translateX(0);
+}
+
+.container.right-panel-active .overlay-container {
+    transform: translateX(-100%);
+}
+
+    </style>
+</head>
+<body>
+
+<div class="container" id="container">
+
+    <!-- SIGN UP -->
+    <div class="form-container sign-up-container">
+        <form action="#">
+            <h1>Create Account</h1>
+            <input type="text" placeholder="Name" />
+            <input type="email" placeholder="Email" />
+            <input type="password" placeholder="Password" />
+            <button>Sign Up</button>
+        </form>
+    </div>
+
+    <!-- SIGN IN -->
+    <div class="form-container sign-in-container">
+        <form action="#">
+            <h1>Sign in</h1>
+
+            <input type="email" placeholder="Email" />
+            <input type="password" placeholder="Password" />
+
+            <a href="#">Forgot your password?</a>
+            <button>Sign In</button>
+        </form>
+    </div>
+
+    <!-- SLIDE PANEL -->
+    <div class="overlay-container">
+        <div class="overlay">
+
+            <div class="overlay-panel overlay-left">
+                <h1>Welcome Back!</h1>
+                <p>Continue your experience with Shine Utensils</p>
+                <button class="ghost" id="signIn">Sign In</button>
+            </div>
+
+            <div class="overlay-panel overlay-right">
+                <h1>Hello, Friend!</h1>
+                <p>Enter your details and begin your journey with us</p>
+                <button class="ghost" id="signUp">Sign Up</button>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const signUpButton = document.getElementById('signUp');
+const signInButton = document.getElementById('signIn');
+const container = document.getElementById('container');
+
+signUpButton.addEventListener('click', () => {
+    container.classList.add("right-panel-active");
+});
+
+signInButton.addEventListener('click', () => {
+    container.classList.remove("right-panel-active");
+}); 
+
+</script>
+</body>
+</html>

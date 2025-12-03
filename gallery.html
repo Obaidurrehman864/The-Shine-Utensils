@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery - Shine Utensils</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+<style>
+:root{
+  --gold:#d4aa4c;
+}
+
+/* Page Style */
+body{
+  margin:0;
+  padding:0;
+  background:#000;
+  font-family:Arial, sans-serif;
+  color:white;
+}
+
+/* Section Title */
+.gallery-header{
+    margin-top: 40px;
+  text-align:center;
+  margin-bottom:32px;
+}
+
+.gallery-header h2{
+  font-size:32px;
+  color:var(--gold);
+  margin-bottom:10px;
+}
+
+.gallery-header p{
+  color:#ccc;
+  font-size:14px;
+}
+
+/* FILTER BUTTONS */
+.filter-buttons{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:30px;
+  flex-wrap:wrap;
+}
+
+.filter-buttons button{
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  padding:10px 18px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.3s;
+  font-weight:600;
+}
+
+.filter-buttons button.active,
+.filter-buttons button:hover{
+  background:var(--gold);
+  color:#000;
+}
+
+/* GALLERY GRID */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:18px;
+  width:100%;
+}
+
+/* IMAGE CARDS */
+.gallery-item{
+  position:relative;
+  overflow:hidden;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.06);
+}
+
+.gallery-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:0.4s ease;
+  display:block;
+}
+
+.gallery-item:hover img{
+  transform:scale(1.08);
+  filter:brightness(1.15);
+}
+
+/* HOVER GOLD GLOW */
+.gallery-item:hover{
+  box-shadow:0 0 18px rgba(212,170,76,0.4);
+}
+
+/* Smooth Hide/Show Animation */
+.hide{
+  opacity:0;
+  transform:scale(0.8);
+  pointer-events:none;
+  transition:0.3s;
+}
+
+.show{
+  opacity:1;
+  transform:scale(1);
+  pointer-events:auto;
+}
+
+:root{
+      --accent:#d4aa4c;
+      --accent-dark:#b98b3b;
+      --bg:#0b0b0b;
+      --card-bg:#fff;
+      --muted:#888;
+      font-family:'Inter',sans-serif;
+    }
+
+    /* NAVBAR CONTAINER */
+.navbar {
+  background: #000; 
+  padding: 10px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  /* 100% working sticky */
+  position: sticky !important;
+  top: 0 !important;
+  left: 0;
+  z-index: 9999 !important;
+
+  box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+}
+
+/* LOGO + BRAND */
+.nav-left,
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo,
+.logo-section img {
+  height: 70px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* BRAND NAME */
+.brand-name {
+  color: #d4aa4c;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* NAV LINKS */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 22px;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  padding: 6px 4px;
+  font-weight: 500;
+
+  position: relative;
+  transition: 0.3s ease;
+}
+
+/* HOVER EFFECT */
+.nav-links li a:hover {
+  color: #d4aa4c;
+}
+
+/* ACTIVE PAGE STYLE */
+.nav-links li a.active {
+  color: #d4aa4c;
+  font-weight: 700;
+}
+
+.nav-links li a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #d4aa4c;
+  border-radius: 5px;
+}
+
+/* OPTIONAL: MOBILE RESPONSIVENESS (If needed later) */
+
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+  }
+}
+
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:#fff}
+
+    .cart-fab{
+      position:fixed;right:22px;top:22px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+      color:#000;padding:12px 14px;border-radius:999px;
+      box-shadow:0 8px 28px rgba(0,0,0,0.6);
+      font-weight:700;border:none;cursor:pointer;z-index:40
+    }
+    .cart-fab .count{
+      background:#000;color:var(--accent);
+      padding:2px 6px;border-radius:999px;margin-left:8px;font-weight:800
+    }
+
+    .hero{max-width:1200px;margin:28px auto;padding:36px;border-radius:18px;
+      background:linear-gradient(180deg,rgba(212,170,76,0.08),rgba(0,0,0,0.35));
+      border:1px solid rgba(212,170,76,0.12);display:flex;gap:24px;align-items:center}
+    .hero-left{flex:1}
+    .hero h1{margin:0;font-size:28px;color:var(--card-bg)}
+    .hero p{margin-top:10px;color:rgba(255,255,255,0.8)}
+    .hero-right{width:260px;height:140px;border-radius:12px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+    .hero-right img{width:100%;height:100%;object-fit:cover}
+
+    .container{max-width:1200px;margin:0 auto;padding:0 18px}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+
+    .card{
+      background:var(--card-bg);color:#000;border-radius:12px;
+      padding:12px;border:1px solid rgba(0,0,0,0.06);
+      display:flex;flex-direction:column;gap:10px;
+      transition:transform .22s ease,box-shadow .22s ease;
+    }
+    .card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(2,2,2,0.35)}
+    .card .media{height:160px;border-radius:10px;overflow:hidden}
+    .card .media img{width:100%;height:100%;object-fit:cover}
+
+    .price-row{display:flex;justify-content:space-between;align-items:center}
+    .price{font-weight:800;font-size:18px}
+    .old{font-size:13px;color:var(--muted);text-decoration:line-through}
+
+    .actions{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+      border:0;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer;color:#000}
+    .btn-outline{background:transparent;border:1px solid rgba(0,0,0,0.15);
+      padding:10px 14px;border-radius:10px;cursor:pointer}
+
+    .qty-control{display:flex;align-items:center;border:1px solid var(--accent);
+      border-radius:8px;overflow:hidden;height:32px}
+    .qty-control button{background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+      color:#000;border:none;width:30px;height:32px;font-weight:700;cursor:pointer}
+    .qty-control span{width:30px;text-align:center;font-weight:700;background:#fff;color:#000}
+
+    /* Modal */
+    .modal {
+      position:fixed;top:0;left:0;width:100%;height:100%;
+      background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;z-index:100;
+    }
+    .modal.active{display:flex;}
+    .modal-content{
+      background:#fff;color:#000;border-radius:16px;
+      max-width:400px;width:90%;padding:20px;position:relative;
+      box-shadow:0 20px 40px rgba(0,0,0,0.4);
+    }
+    .modal-content img{width:100%;height:240px;object-fit:cover;border-radius:10px}
+    .modal-close{
+      position:absolute;top:10px;right:10px;background:#000;color:#fff;
+      border:none;padding:6px 10px;border-radius:6px;cursor:pointer;
+    }
+
+    @media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:520px){.grid{grid-template-columns:1fr}}
+
+
+/* FOOTER */
+.main-footer {
+  background: black;
+  color: white;
+  padding: 50px 40px 20px;
+  margin-top: 60px;
+  border-top: 3px solid #d4aa4c;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* Footer Columns */
+.footer-col h4 {
+  color: #d4aa4c;
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Logo Section */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo img {
+  height: 60px;
+}
+
+.footer-logo h3 {
+  color: #d4aa4c;
+  font-weight: bold;
+  margin: 0;
+}
+
+.footer-col p {
+  font-size: 14px;
+  color: #ccc;
+}
+
+/* Links */
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 8px;
+}
+
+.footer-col ul li a {
+  color: #ccc;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #d4aa4c;
+}
+
+</style>
+</head>
+<body>
+
+    <!-- Header -->
+ <nav class="navbar">
+  <div class="nav-left">
+    <img src="./Images/logo final.png" class="logo" alt="Shine Utensils Logo">
+    <span class="brand-name">Shine Utensils</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a class="active" href="index.html">Home</a></li>
+    <li><a href="product.html">Products</a></li>
+    <li><a href="offers2.html">Offers</a></li>
+    <li><a href="specifications.html">Specifications</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="branches.html">Branches</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+    <li><a href="feedback.html">Feedback</a></li>
+  </ul>
+</nav>
+
+<!-- Gallery Header -->
+<div class="gallery-header">
+  <h2>Our Product Gallery</h2>
+  <p>Explore the craftsmanship and elegance of Shine Utensils</p>
+</div>
+
+<!-- Filter Buttons -->
+<div class="filter-buttons">
+  <button class="active" data-filter="all">All</button>
+  <button data-filter="spoons">Spoons</button>
+  <button data-filter="knives">Knives</button>
+  <button data-filter="spatulas">Spatulas</button>
+  <button data-filter="sets">Utensil Sets</button>
+</div>
+
+<!-- Gallery Grid -->
+<div class="gallery">
+
+  <div class="gallery-item show" data-category="spoons">
+    <img src="./Images/Spoons.webp" alt="">
+  </div>
+
+  <div class="gallery-item show" data-category="knives">
+    <img src="./Images/Knives.jpg" alt="">
+  </div>
+
+  <div class="gallery-item show" data-category="spatulas">
+    <img src="./Images/Spatulas.jpg" alt="">
+  </div>
+
+  <div class="gallery-item show" data-category="sets">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbRQ9IKnkcS7aSc6NnnUpkOcp2DzaFYhOjMw&s" alt="">
+  </div>
+
+  <div class="gallery-item show" data-category="knives">
+    <img src="https://www.farrar-tanner.co.uk/media/catalog/product/1/5/1504692085-18493900.jpg?width=700&height=700&store=default&image-type=image" alt="">
+  </div>
+
+  <!-- <div class="gallery-item show" data-category="spoons">
+    <img src="https://m.media-amazon.com/images/I/61Z5cpkTdiL.jpg" alt="">
+  </div> -->
+
+</div>
+
+<!-- Newsletter Section -->
+  <section class="newsletter fade-in" style="max-width:1200px;margin:40px auto;padding:36px;border-radius:18px;background:linear-gradient(180deg, rgba(212,170,76,0.08), rgba(0,0,0,0.35));border:1px solid rgba(212,170,76,0.12);display:flex;flex-direction:column;align-items:center;gap:24px;">
+    <h2 style="color:var(--card-bg);font-size:28px;margin:0;">Subscribe to Our Newsletter</h2>
+    <p style="color:rgba(255,255,255,0.8);text-align:center;max-width:600px;margin:0;">
+      Get exclusive updates on new products, limited offers, and top-rated utensils delivered straight to your inbox.
+    </p>
+    <form class="newsletter-form" style="display:flex;gap:12px;width:100%;max-width:600px;">
+      <input type="email" placeholder="Enter your email address" style="flex:1;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);color:#fff;outline:none;font-size:14px;" required>
+      <button type="submit" style="padding:12px 20px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));border:none;color:#000;font-weight:700;cursor:pointer;">Subscribe</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+<footer class="main-footer">
+  <div class="footer-container">
+
+    <!-- Column 1: Logo -->
+    <div class="footer-col">
+      <div class="footer-logo">
+        <img src="./Images/logo final.png" alt="Shine Utensils Logo">
+        <h3>Shine Utensils</h3>
+      </div>
+      <p>Premium quality utensils trusted since 1995. Bringing durability, elegance, and value to every home.</p>
+    </div>
+
+    <!-- Column 2: Quick Links -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="https://www.facebook.com/">Facebook</a></li>
+        <li><a href="https://www.instagram.com/">Instagram</a></li>
+        <li><a href="https://x.com/">Twitter</a></li>
+        <li><a href="login.html">Login / Sign Up</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Contact Info -->
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <p> Main Market, Your City</p>
+      <p> +92-XXX-XXXXXXX</p>
+      <p> info@shineutensils.com</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Shine Utensils — All Rights Reserved</p>
+  </div>
+</footer>
+
+<script>
+const buttons = document.querySelectorAll(".filter-buttons button");
+const items = document.querySelectorAll(".gallery-item");
+
+buttons.forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    
+    // Active button styling
+    buttons.forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+
+    let filter = btn.getAttribute("data-filter");
+
+    items.forEach(item=>{
+      let category = item.getAttribute("data-category");
+
+      if(filter === "all" || filter === category){
+        item.classList.remove("hide");
+        item.classList.add("show");
+      } else {
+        item.classList.remove("show");
+        item.classList.add("hide");
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>

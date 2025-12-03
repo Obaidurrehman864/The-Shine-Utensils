@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shine Utensils — Branches</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --gold: #d4aa4c;
+      --gold-dark: #b98b3b;
+      --bg: #000;
+      --card-bg: #0f0f0f;
+      --muted: #bfbfbf;
+      --radius: 12px;
+      --glass: rgba(255,255,255,0.03);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    }
+    /* RESET */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;background:var(--bg);color:#fff;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+
+    /* NAVBAR (sticky) */
+    .navbar{
+      position:sticky;top:0;left:0;z-index:9999;
+      display:flex;justify-content:space-between;align-items:center;
+      padding:12px 28px;background:#000;border-bottom:1px solid rgba(255,255,255,0.03);
+      box-shadow:0 4px 18px rgba(0,0,0,0.6)
+    }
+    .nav-left{display:flex;align-items:center;gap:12px}
+    .logo{height:56px;object-fit:contain}
+    .brand-name{color:var(--gold);font-weight:700;font-size:20px}
+    .nav-links{display:flex;gap:18px;list-style:none}
+    .nav-links a{color:#fff;padding:8px 6px;font-weight:500;transition:0.2s}
+    .nav-links a:hover{color:var(--gold)}
+
+    /* PAGE HEADER */
+    .page-hero{max-width:1200px;margin:28px auto;padding:32px;border-radius:14px;background:linear-gradient(180deg,rgba(212,170,76,0.04), rgba(0,0,0,0.25));border:1px solid rgba(212,170,76,0.08);display:flex;gap:20px;align-items:center}
+    .hero-text h1{font-size:28px;color:#fff;margin-bottom:8px}
+    .hero-text p{color:var(--muted);line-height:1.5}
+
+    /* BRANCH GRID */
+    .branches-wrap{max-width:1200px;margin:24px auto;padding:0 18px}
+    .branch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .branch-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.04);
+      display:flex;gap:0;align-items:stretch;box-shadow:0 6px 24px rgba(0,0,0,0.6);
+      transform:translateY(12px);opacity:0;transition:all .6s cubic-bezier(.2,.9,.2,1)
+    }
+    .branch-card.visible{transform:none;opacity:1}
+    .branch-media{flex:0 0 42%;min-height:220px;overflow:hidden;position:relative}
+    .branch-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+    .branch-card:hover .branch-media img{transform:scale(1.08)}
+    .branch-info{flex:1;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+    .branch-title{display:flex;align-items:center;gap:10px}
+    .branch-title h3{color:#fff;margin:0;font-size:20px}
+    .branch-badge{background:linear-gradient(90deg,var(--gold),var(--gold-dark));color:#000;padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px}
+    .branch-address{color:var(--muted);font-size:14px;line-height:1.4}
+    .branch-meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    .meta-item{background:rgba(255,255,255,0.02);padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.02);font-size:13px;color:var(--muted)}
+    .branch-actions{margin-top:auto;display:flex;gap:12px}
+    .btn{padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);cursor:pointer;font-weight:700}
+    .btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#000;border:0}
+    .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.06)}
+
+    /* MAP + CTA */
+    .map-ctas{max-width:1200px;margin:28px auto;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .map-grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    .map-frame{width:100%;height:320px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.04)}
+    .contact-card{padding:18px;border-radius:10px;background:linear-gradient(180deg, rgba(212,170,76,0.02), rgba(0,0,0,0.04));border:1px solid rgba(212,170,76,0.06);display:flex;flex-direction:column;gap:12px}
+    .contact-card h4{color:var(--gold);margin:0}
+    .contact-card p{color:var(--muted);margin:0;font-size:14px}
+
+/* FOOTER */
+.main-footer {
+  background: black;
+  color: white;
+  padding: 50px 40px 20px;
+  margin-top: 60px;
+  border-top: 3px solid #d4aa4c;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* Footer Columns */
+.footer-col h4 {
+  color: #d4aa4c;
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Logo Section */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo img {
+  height: 60px;
+}
+
+.footer-logo h3 {
+  color: #d4aa4c;
+  font-weight: bold;
+  margin: 0;
+}
+
+.footer-col p {
+  font-size: 14px;
+  color: #ccc;
+}
+
+/* Links */
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 8px;
+}
+
+.footer-col ul li a {
+  color: #ccc;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #d4aa4c;
+}
+
+    /* FOOTER */
+    /* .main-footer{max-width:1200px;margin:40px auto 80px;padding:20px;color:#ccc;text-align:center;font-size:14px;border-top:1px solid rgba(255,255,255,0.03)} */
+
+    /* RESPONSIVE */
+    @media (max-width:920px){.branch-grid{grid-template-columns:1fr}.map-grid{grid-template-columns:1fr}.branch-media{min-height:180px}}
+    @media (max-width:520px){.navbar{padding:10px 14px}.brand-name{font-size:18px}.hero-text h1{font-size:22px}}
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+ <nav class="navbar">
+  <div class="nav-left">
+    <img src="./Images/logo final.png" class="logo" alt="Shine Utensils Logo">
+    <span class="brand-name">Shine Utensils</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a class="active" href="index.html">Home</a></li>
+    <li><a href="product.html">Products</a></li>
+    <li><a href="offers2.html">Offers</a></li>
+    <li><a href="specifications.html">Specifications</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="branches.html">Branches</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+    <li><a href="feedback.html">Feedback</a></li>
+  </ul>
+</nav>
+
+  <!-- HERO -->
+  <section class="page-hero" aria-labelledby="branches-heading">
+    <div class="hero-text">
+      <h1 id="branches-heading">Our Branches</h1>
+      <p>Shine Utensils is proudly present across multiple locations. Visit any of our stores for in-person demos, product care advice, and exclusive in-store offers.</p>
+    </div>
+    <div class="hero-cta" style="margin-left:auto">
+      <div class="branch-badge" aria-hidden>Nationwide</div>
+    </div>
+  </section>
+
+  <!-- BRANCH CARDS -->
+  <div class="branches-wrap" id="branches">
+    <div class="branch-grid">
+
+      <!-- Branch 1 -->
+      <article class="branch-card">
+        <div class="branch-media">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0MFoquiC8BA1uI4CawqM2YFSfW5GTCPml8Q&s" alt="Karachi branch">
+        </div>
+        <div class="branch-info">
+          <div class="branch-title">
+            <h3>Karachi — Main Market</h3>
+            <div style="margin-left:auto" class="branch-badge">Flagship</div>
+          </div>
+          <div class="branch-address">
+            45 Main Market, Saddar, Karachi<br>
+            Open: Mon–Sat • 9:00 AM – 9:00 PM
+          </div>
+          <div class="branch-meta" aria-hidden>
+            <div class="meta-item"> +92 300 1234567</div>
+            <div class="meta-item"> karachi@shineutensils.com</div>
+            <div class="meta-item">In-store pickup available</div>
+          </div>
+          <div class="branch-actions">
+            <a class="btn btn-primary" href="https://www.google.com/maps/search/Main+Market+Karachi" target="_blank" rel="noopener">Open in Maps</a>
+            <button class="btn btn-ghost" onclick="scrollToMap('Karachi')">View on site map</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Branch 2 -->
+      <article class="branch-card">
+        <div class="branch-media">
+          <img src="https://cdn-blog.zameen.com/blog/wp-content/uploads/2021/06/335593_133433180093860_1284367758_o.jpg" alt="Lahore branch">
+        </div>
+        <div class="branch-info">
+          <div class="branch-title">
+            <h3>Lahore — Liberty Market</h3>
+            <div style="margin-left:auto" class="branch-badge">Premium</div>
+          </div>
+          <div class="branch-address">Unit 12, Liberty Market, Lahore<br>Open: Mon–Sun • 10:00 AM – 8:00 PM</div>
+          <div class="branch-meta">
+            <div class="meta-item"> +92 42 3456789</div>
+            <div class="meta-item"> lahore@shineutensils.com</div>
+            <div class="meta-item">Free demo on request</div>
+          </div>
+          <div class="branch-actions">
+            <a class="btn btn-primary" href="https://www.google.com/maps/search/Liberty+Market+Lahore" target="_blank" rel="noopener">Open in Maps</a>
+            <button class="btn btn-ghost" onclick="scrollToMap('Lahore')">View on site map</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Branch 3 -->
+      <article class="branch-card">
+        <div class="branch-media">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSi6dpR2yDTf7bUoHJEq-zbv5h8cPQa0siyyw&s" alt="Islamabad branch">
+        </div>
+        <div class="branch-info">
+          <div class="branch-title">
+            <h3>Islamabad — Centaurus</h3>
+            <div style="margin-left:auto" class="branch-badge">Urban</div>
+          </div>
+          <div class="branch-address">Shop 7B, Centaurus Mall, Islamabad<br>Open: Tue–Sun • 11:00 AM – 9:00 PM</div>
+          <div class="branch-meta">
+            <div class="meta-item"> +92 51 7654321</div>
+            <div class="meta-item"> islamabad@shineutensils.com</div>
+            <div class="meta-item">Workshops & classes</div>
+          </div>
+          <div class="branch-actions">
+            <a class="btn btn-primary" href="https://www.google.com/maps/search/Centaurus+Mall+Islamabad" target="_blank" rel="noopener">Open in Maps</a>
+            <button class="btn btn-ghost" onclick="scrollToMap('Islamabad')">View on site map</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Branch 4 -->
+      <article class="branch-card">
+        <div class="branch-media">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYWoT5BmDra--ABeSjVm32IIaYHtWpSZehyw&s" alt="Faisalabad branch">
+        </div>
+        <div class="branch-info">
+          <div class="branch-title">
+            <h3>Faisalabad — D Ground</h3>
+            <div style="margin-left:auto" class="branch-badge">Convenient</div>
+          </div>
+          <div class="branch-address">Shop 21, D Ground Plaza, Faisalabad<br>Open: Mon–Sat • 9:30 AM – 8:30 PM</div>
+          <div class="branch-meta">
+            <div class="meta-item"> +92 41 2223344</div>
+            <div class="meta-item"> faisalabad@shineutensils.com</div>
+            <div class="meta-item">On-site repairs</div>
+          </div>
+          <div class="branch-actions">
+            <a class="btn btn-primary" href="https://www.google.com/maps/search/D+Ground+Faisalabad" target="_blank" rel="noopener">Open in Maps</a>
+            <button class="btn btn-ghost" onclick="scrollToMap('Faisalabad')">View on site map</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <!-- MAP + CTA -->
+  <section class="map-ctas" id="mapSection" aria-label="All branches on map">
+    <div class="map-grid">
+      <div class="map-frame" id="mapFrame" aria-hidden>
+    
+        <iframe
+         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3618.4850806900977!2d66.9780512!3d24.9155398!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb315473f413485%3A0x1136e715e3f6ffd0!2sMain%20Market%20Rd%2C%20Karachi!5e0!3m2!1sen!2s!4v1764004590249!5m2!1sen!2s" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+         
+      </div>
+
+      <aside class="contact-card" aria-label="Branch support">
+        <h4>Need help finding a branch?</h4>
+        <p>Call our support team or request a callback. We'll help you find the nearest store and reserve products for pickup.</p>
+
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+          <div style="font-weight:700;color:var(--gold)">Support</div>
+          <div class="meta-item"> +92 300 1234567</div>
+          <div class="meta-item"> support@shineutensils.com</div>
+          <a class="btn btn-primary" href="contact.html">Contact Support</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="newsletter fade-in" style="max-width:1200px;margin:40px auto;padding:36px;border-radius:18px;background:linear-gradient(180deg, rgba(212,170,76,0.08), rgba(0,0,0,0.35));border:1px solid rgba(212,170,76,0.12);display:flex;flex-direction:column;align-items:center;gap:24px;">
+    <h2 style="color:white;font-size:28px;margin:0;">Subscribe to Our Newsletter</h2>
+    <p style="color:rgba(255,255,255,0.8);text-align:center;max-width:600px;margin:0;">
+      Get exclusive updates on new products, limited offers, and top-rated utensils delivered straight to your inbox.
+    </p>
+    <form class="newsletter-form" style="display:flex;gap:12px;width:100%;max-width:600px;">
+      <input type="email" placeholder="Enter your email address" style="flex:1;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);color:#fff;outline:none;font-size:14px;" required>
+      <button type="submit" style="padding:12px 20px;border-radius:12px;background-color: #d4aa4c !important; background:linear-gradient(135deg,var(--accent),var(--accent-dark));border:none;color:#000;font-weight:700;cursor:pointer;">Subscribe</button>
+    </form>
+  </section>
+
+  </footer>
+<!--  FOOTER -->
+<footer class="main-footer">
+  <div class="footer-container">
+
+    <!-- Column 1: Logo -->
+    <div class="footer-col">
+      <div class="footer-logo">
+        <img src="./Images/logo final.png" alt="Shine Utensils Logo">
+        <h3>Shine Utensils</h3>
+      </div>
+      <p>Premium quality utensils trusted since 1995. Bringing durability, elegance, and value to every home.</p>
+    </div>
+
+    <!-- Column 2: Quick Links -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="https://www.facebook.com/">Facebook</a></li>
+        <li><a href="https://www.instagram.com/">Instagram</a></li>
+        <li><a href="https://x.com/">Twitter</a></li>
+        <li><a href="login.html">Login / Sign Up</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Contact Info -->
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <p> Main Market, Your City</p>
+      <p> +92-XXX-XXXXXXX</p>
+      <p> info@shineutensils.com</p>
+    </div>
+
+  </div>
+
+   
+    © <span id="yr"></span> Shine Utensils — All rights reserved
+</footer>
+
+  <script>
+    // small UX enhancements: reveal cards on scroll + smooth scroll to map
+    document.addEventListener('DOMContentLoaded', function(){
+      document.getElementById('yr').textContent = new Date().getFullYear();
+
+      const cards = Array.from(document.querySelectorAll('.branch-card'));
+      const revealOnScroll = () => {
+        const bottom = window.innerHeight;
+        cards.forEach((card, i) => {
+          const rect = card.getBoundingClientRect();
+          if(rect.top < bottom - 60) card.classList.add('visible');
+        });
+      };
+      revealOnScroll();
+      window.addEventListener('scroll', revealOnScroll, {passive:true});
+
+      // small parallax-ish mouse move for hero (subtle)
+      const hero = document.querySelector('.page-hero');
+      if(hero){
+        hero.addEventListener('mousemove', (e)=>{
+          const rect = hero.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          hero.style.transform = `translateX(${x*6}px)`;
+          clearTimeout(hero._t);
+          hero._t = setTimeout(()=> hero.style.transform = '', 150);
+        });
+      }
+    });
+
+    function scrollToMap(name){
+      // optional: focus map and show branch name (simple behavior)
+      const mapSection = document.getElementById('mapSection');
+      mapSection.scrollIntoView({behavior:'smooth', block:'center'});
+      // small toast
+      const t = document.createElement('div');
+      t.textContent = `Showing ${name} on the map (open Google Maps for exact directions)`;
+      Object.assign(t.style,{position:'fixed',right:'22px',bottom:'22px',background:'#111',color:'#fff',padding:'10px 14px',borderRadius:'8px',zIndex:9999});
+      document.body.appendChild(t);
+      setTimeout(()=> t.remove(),2400);
+    }
+  </script>
+</body>
+</html>

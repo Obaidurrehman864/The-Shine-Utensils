@@ -1,0 +1,19 @@
+.pagination {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 40px auto;
+}
+
+.pagination a {
+    text-decoration: none !important; 
+    padding: 10px 16px;
+    background: #b98b3b;
+    color: black;
+    font-weight: 700;
+    border-radius: 10px;
+    display: inline-block;
+    min-width: 40px;
+    text-align: center;
+}

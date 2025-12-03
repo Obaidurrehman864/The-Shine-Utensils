@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Utensils & Kitchen Accessories — Product Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pagination.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root{
+      --accent:#d4aa4c;
+      --accent-dark:#b98b3b;
+      --bg:#0b0b0b;
+      --card-bg:#fff;
+      --muted:#888;
+      font-family:'Inter',sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:#fff}
+
+    /* Header */
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden; /* Safe */
+}
+
+/* NAVBAR CONTAINER */
+.navbar {
+  background: #000; 
+  padding: 10px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  /* 100% working sticky */
+  position: sticky !important;
+  top: 10 !important;
+  left: 0;
+  z-index: 999 !important;
+
+  box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+}
+
+/* LOGO + BRAND */
+.nav-left,
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo,
+.logo-section img {
+  height: 70px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* BRAND NAME */
+.brand-name {
+  color: #d4aa4c;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* NAV LINKS */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 22px;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  padding: 6px 4px;
+  font-weight: 500;
+
+  position: relative;
+  transition: 0.3s ease;
+}
+
+/* HOVER EFFECT */
+.nav-links li a:hover {
+  color: #d4aa4c;
+}
+
+/* ACTIVE PAGE STYLE */
+.nav-links li a.active {
+  color: #d4aa4c;
+  font-weight: 700;
+}
+
+.nav-links li a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #d4aa4c;
+  border-radius: 5px;
+}
+
+/* OPTIONAL: MOBILE RESPONSIVENESS (If needed later) */
+
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+  }
+}
+  
+
+    .cart-fab{
+      position:fixed;right:22px;top:22px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+      color:#000;padding:12px 14px;border-radius:999px;
+      box-shadow:0 8px 28px rgba(0,0,0,0.6);
+      font-weight:700;border:none;cursor:pointer;z-index:40
+    }
+    .cart-fab .count{
+      background:#000;color:var(--accent);
+      padding:2px 6px;border-radius:999px;margin-left:8px;font-weight:800
+    }
+
+    .hero{max-width:1200px;margin:28px auto;padding:36px;border-radius:18px;
+      background:linear-gradient(180deg,rgba(212,170,76,0.08),rgba(0,0,0,0.35));
+      border:1px solid rgba(212,170,76,0.12);display:flex;gap:24px;align-items:center}
+    .hero-left{flex:1}
+    .hero h1{margin:0;font-size:28px;color:var(--card-bg)}
+    .hero p{margin-top:10px;color:rgba(255,255,255,0.8)}
+    .hero-right{width:260px;height:140px;border-radius:12px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+    .hero-right img{width:100%;height:100%;object-fit:cover}
+
+    .container{max-width:1200px;margin:0 auto;padding:0 18px}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+
+    .card{
+      background:var(--card-bg);color:#000;border-radius:12px;
+      padding:12px;border:1px solid rgba(0,0,0,0.06);
+      display:flex;flex-direction:column;gap:10px;
+      transition:transform .22s ease,box-shadow .22s ease;
+    }
+    .card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(2,2,2,0.35)}
+    .card .media{height:160px;border-radius:10px;overflow:hidden}
+    .card .media img{width:100%;height:100%;object-fit:cover}
+
+    .price-row{display:flex;justify-content:space-between;align-items:center}
+    .price{font-weight:800;font-size:18px}
+    .old{font-size:13px;color:var(--muted);text-decoration:line-through}
+
+    .actions{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+      border:0;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer;color:#000}
+    .btn-outline{background:transparent;border:1px solid rgba(0,0,0,0.15);
+      padding:10px 14px;border-radius:10px;cursor:pointer}
+
+    .qty-control{display:flex;align-items:center;border:1px solid var(--accent);
+      border-radius:8px;overflow:hidden;height:32px}
+    .qty-control button{background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+      color:#000;border:none;width:30px;height:32px;font-weight:700;cursor:pointer}
+    .qty-control span{width:30px;text-align:center;font-weight:700;background:#fff;color:#000}
+
+    /* Modal */
+    .modal {
+      position:fixed;top:0;left:0;width:100%;height:100%;
+      background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;z-index:100;
+    }
+    .modal.active{display:flex;}
+    .modal-content{
+      background:#fff;color:#000;border-radius:16px;
+      max-width:400px;width:90%;padding:20px;position:relative;
+      box-shadow:0 20px 40px rgba(0,0,0,0.4);
+    }
+    .modal-content img{width:100%;height:240px;object-fit:cover;border-radius:10px}
+    .modal-close{
+      position:absolute;top:10px;right:10px;background:#000;color:#fff;
+      border:none;padding:6px 10px;border-radius:6px;cursor:pointer;
+    }
+
+    @media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:520px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+    <!-- Header -->
+ <nav class="navbar">
+  <div class="nav-left">
+    <img src="./Images/logo final.png" class="logo" alt="Shine Utensils Logo">
+    <span class="brand-name">Shine Utensils</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a class="active" href="index.html">Home</a></li>
+    <li><a href="product.html">Products</a></li>
+    <li><a href="offers2.html">Offers</a></li>
+    <li><a href="specifications.html">Specifications</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="branches.html">Branches</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+    <li><a href="feedback.html">Feedback</a></li>
+  </ul>
+</nav>
+
+  <button class="cart-fab">Cart <span class="count">0</span></button>
+
+  <section class="hero">
+    <div class="hero-left">
+      <h1>Modern Kitchen Accessories</h1>
+      <p>Premium tools and essentials that bring both style and functionality to your home cooking space.</p>
+    </div>
+    <div class="hero-right">
+      <img src="https://assets.telkitchens.co.uk/srcane/uploads/2020/08/06095943/accessories_main1-1024x576.jpg" alt="kitchen accessories">
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="grid" id="products"></section>
+  </main>
+
+  <div class="pagination">
+
+  <a href="product.html">1</a>
+  <a href="product2.html">2</a>
+  <a href="product3.html">3</a>
+  <a href="product4.html">4</a>
+  <a href="prod5.html">5</a>
+  <a href="prod6.html">6</a>
+  <a href="prod7.html">7</a>
+  <a href="prod8.html">8</a>
+  <a href="prod9.html">9</a>
+  <a href="product10.html">10</a>
+
+</div>
+
+
+  <!-- Modal -->
+  <div class="modal" id="productModal">
+    <div class="modal-content" id="modalContent">
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+  </div>
+
+  <!-- Newsletter Section -->
+  <section class="newsletter fade-in" style="max-width:1200px;margin:40px auto;padding:36px;border-radius:18px;background:linear-gradient(180deg, rgba(212,170,76,0.08), rgba(0,0,0,0.35));border:1px solid rgba(212,170,76,0.12);display:flex;flex-direction:column;align-items:center;gap:24px;">
+    <h2 style="color:var(--card-bg);font-size:28px;margin:0;">Subscribe to Our Newsletter</h2>
+    <p style="color:rgba(255,255,255,0.8);text-align:center;max-width:600px;margin:0;">
+      Get exclusive updates on new products, limited offers, and top-rated utensils delivered straight to your inbox.
+    </p>
+    <form class="newsletter-form" style="display:flex;gap:12px;width:100%;max-width:600px;">
+      <input type="email" placeholder="Enter your email address" style="flex:1;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);color:#fff;outline:none;font-size:14px;" required>
+      <button type="submit" style="padding:12px 20px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));border:none;color:#000;font-weight:700;cursor:pointer;">Subscribe</button>
+    </form>
+  </section>
+
+  </footer>
+<!-- FOOTER -->
+<footer class="main-footer">
+  <div class="footer-container">
+
+    <!-- Column 1: Logo -->
+    <div class="footer-col">
+      <div class="footer-logo">
+        <img src="./Images/logo final.png" alt="Shine Utensils Logo">
+        <h3>Shine Utensils</h3>
+      </div>
+      <p>Premium quality utensils trusted since 1995. Bringing durability, elegance, and value to every home.</p>
+    </div>
+
+    <!-- Column 2: Quick Links -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="https://www.facebook.com/">Facebook</a></li>
+        <li><a href="https://www.instagram.com/">Instagram</a></li>
+        <li><a href="https://x.com/">Twitter</a></li>
+        <li><a href="login.html">Login / Sign Up</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Contact Info -->
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <p> Main Market, Your City</p>
+      <p> +92-XXX-XXXXXXX</p>
+      <p> info@shineutensils.com</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Shine Utensils — All Rights Reserved</p>
+  </div>
+</footer>
+
+  <script>
+    /* NEW PRODUCTS */
+    const products = [
+        {id:1,name:'Premium Oil Dispenser Bottle',brand:'PurePour',price:1199,old:1599,img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvv2ZEq33h1FM0KhLxKg6EEHibJgJ1RExGOg&s',desc:'Non-drip glass oil dispenser with stainless steel top.',rating:4.7},
+        {id:2,name:'Exhaust fan',brand:'StoneCraft',price:2499,old:2899,img:'https://arkfans.com.pk/wp-content/uploads/2023/04/Fancy.png',desc:'For out hot air over the house.',rating:4.8},
+        {id:3,name:'3-in-1 Vegetable Cutter',brand:'QuickChop',price:899,old:1299,img:'https://img.drz.lazcdn.com/static/pk/p/c0dd87c93ac775b78269901c65bc7b18.jpg_720x720q80.jpg',desc:'Cuts, slices & dices vegetables instantly.',rating:4.6},
+        {id:4,name:'Chimni',brand:'FreshSeal',price:47999,old:52999,img:'https://5.imimg.com/data5/ANDROID/Default/2024/3/403179580/VD/OS/SQ/1677529/product-jpeg-500x500.jpeg',desc:'For the kitchen use.',rating:4.9},
+        {id:5,name:'Kitchen Basket',brand:'DrainMaster',price:1399,old:1799,img:'https://www.adornia.pk/images/product_gallery/1715786590_ezgif_com-webp-to-jpg-2023-12-03T230922_750.webp',desc:'For saving the kitchen items.',rating:4.6},
+        {id:6,name:'Electric Milk Frother',brand:'FoamPro',price:899,old:1299,img:'https://m.media-amazon.com/images/I/61tKzuNgHWL.jpg',desc:'Easy handheld frother for coffee & drinks.',rating:4.7},
+        {id:7,name:'Silicone Utensil Set (11 pcs)',brand:'HeatGuard',price:2799,old:3299,img:'https://img.drz.lazcdn.com/static/pk/p/e7497ec9c08d900be412e24bc9a6ab0e.jpg_720x720q80.jpg',desc:'Heat-resistant silicone tools with wooden handles.',rating:4.8},
+        {id:8,name:'Food Storage Vacuum Sealer Machine',brand:'FreshLock',price:4999,old:5999,img:'https://u-mercari-images.mercdn.net/photos/m95279938379_1.jpg',desc:'Keeps food fresh 5× longer.',rating:4.7},
+        {id:9,name:'Grinder',brand:'GrillMate',price:6199,old:7199,img:'https://ibellstore.com/uploads/products/IBL-WG2000L-MAIN.jpg',desc:'To mixes many types of masalas.',rating:4.5},
+        {id:10,name:'Thermal Lunch Box',brand:'HeatKeeper',price:1699,old:2199,img:'https://img4.dhresource.com/webp/m/0x0/f3/albu/jc/h/12/fa74a44b-3930-4dd7-b2b0-2925f0357a3c.jpg',desc:'Keeps food hot for 6 hours.',rating:4.8},
+        {id:11,name:'Digital Meat Thermometer',brand:'TempRight',price:1299,old:1699,img:'https://hips.hearstapps.com/hmg-prod/images/using-meat-thermometer-1645215936.jpg?crop=0.668xw:1.00xh;0.248xw,0&resize=980:*',desc:'Instant 2-second temperature reading.',rating:4.7},
+        {id:12,name:'Stainless Steel Knife Set (6 pcs)',brand:'SharpEdge Pro',price:3599,old:4199,img:'https://img.drz.lazcdn.com/static/pk/p/bba9da22b092332c80f3ed7437793459.jpg_720x720q80.jpg',desc:'High-carbon sharp blades with block stand.',rating:4.9}
+    ];
+
+    const productsEl = document.getElementById('products');
+    // Local cartCount aur local addToCart function ko hata diya gaya hai.
+    const quantities = {}; // Local state for quantity selector
+
+    function render() {
+        productsEl.innerHTML = '';
+        products.forEach(p => {
+            // Har product ke liye initial quantity 1 set karte hain agar set nahi hai.
+            if (!quantities[p.id]) quantities[p.id] = 1;
+
+            const el = document.createElement('article');
+            el.className = 'card';
+            el.innerHTML = `
+                <div class="media"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
+                <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                    <div>
+                        <div style="font-weight:700">${p.name}</div>
+                        <div style="font-size:13px;color:var(--muted)">${p.brand}</div>
+                    </div>
+                    <div style="font-weight:700;color:var(--accent)">${p.rating}★</div>
+                </div>
+                <div style="font-size:13px;color:#444">${p.desc}</div>
+                <div class="price-row">
+                    <div>
+                        <div class="price">Rs ${p.price.toLocaleString('en-US')}</div>
+                        ${p.old? `<div class="old">Rs ${p.old.toLocaleString('en-US')}</div>`:''}
+                    </div>
+                </div>
+                <div class="actions">
+                    <button class="btn-outline" onclick="openModal(${p.id})">Quick View</button>
+                    <div class="qty-control">
+                        <button onclick="changeQty(${p.id},-1)">−</button>
+                        <span id="qty-${p.id}">${quantities[p.id]}</span>
+                        <button onclick="changeQty(${p.id},1)">+</button>
+                    </div>
+                    <button class="btn-primary" onclick="handleAddToCart(${p.id})">Add to Cart</button>
+                </div>
+            `;
+            productsEl.appendChild(el);
+        });
+        
+        // Product render hone ke baad cart count update kar dena chahiye
+        if(window.updateCartCountDisplay) {
+            window.updateCartCountDisplay();
+        }
+    }
+
+    // Quantity change logic
+    function changeQty(id, delta) {
+        if (!quantities[id]) quantities[id] = 1;
+        quantities[id] = Math.max(1, quantities[id] + delta);
+        const qtyElement = document.getElementById(`qty-${id}`);
+        if (qtyElement) {
+            qtyElement.textContent = quantities[id];
+        }
+        // Modal quantity ko bhi update karein agar open ho
+        const modalQtyEl = document.querySelector('#productModal #qty-' + id);
+        if (modalQtyEl) {
+             modalQtyEl.textContent = quantities[id];
+        }
+    }
+
+    // Naya handler function jo cart-logic.js ke addToCart ko call karega
+    function handleAddToCart(id) {
+        const product = products.find(x => x.id === id);
+        const qty = quantities[id] || 1;
+        
+        // Ensure cart-logic.js is loaded and function exists
+        if (product && window.addToCart) {
+            const productDataForCart = {
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                img: product.img,
+                quantity: qty // Selected quantity pass kiya
+            };
+            
+            window.addToCart(productDataForCart);
+        } else {
+             console.error("Cart logic not available. Is cart-logic.js linked correctly?");
+        }
+    }
+    
+    // Quick View Modal Logic (Updated to use handleAddToCart)
+    const modal = document.getElementById('productModal');
+    const modalContent = document.getElementById('modalContent');
+
+    function openModal(id) {
+        const p = products.find(x => x.id === id);
+        
+        const currentQty = quantities[p.id] || 1; 
+
+        modalContent.innerHTML = `
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <img src="${p.img}" alt="${p.name}">
+            <h2 style="margin-top:10px">${p.name}</h2>
+            <p style="color:#555;font-size:14px;margin-top:4px">${p.desc}</p>
+            <p style="font-weight:700;margin:8px 0;color:var(--accent)">Rs ${p.price.toLocaleString('en-US')}</p>
+            <div class="qty-control" style="margin-top:10px">
+                <button onclick="changeQty(${p.id},-1)">−</button>
+                <span id="qty-${p.id}">${currentQty}</span>
+                <button onclick="changeQty(${p.id},1)">+</button>
+            </div>
+            <button class="btn-primary" style="margin-top:16px" onclick="handleAddToCart(${p.id});closeModal()">Add to Cart</button>
+        `;
+        modal.classList.add('active');
+    }
+
+    function closeModal() {
+        modal.classList.remove('active');
+    }
+
+    // Functions ko globally expose karein
+    window.changeQty = changeQty;
+    window.openModal = openModal;
+    window.closeModal = closeModal;
+    window.handleAddToCart = handleAddToCart; // Naya function expose kiya
+
+    render();
+</script>
+  <script src="cart-logic.js"></script>
+</body>
+</html>

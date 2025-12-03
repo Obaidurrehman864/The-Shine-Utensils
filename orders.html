@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Orders - Shine Utensils</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* ===== THEME COLORS ===== */
+        :root {
+            --gold: #d4aa4c;
+            --black: #000;
+            --dark: #0e0e0e;
+            --light: #ffffff;
+            --gray: #cccccc;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--light);
+            font-family: "Poppins", sans-serif;
+            padding: 40px 20px;
+        }
+
+        .order-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--dark);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #222;
+            box-shadow: 0 0 25px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 30px;
+            letter-spacing: 1px;
+        }
+
+        .order-card {
+            background: #111;
+            border: 1px solid #1f1f1f;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 25px;
+            transition: 0.3s;
+        }
+
+        .order-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 18px rgba(212,170,76,0.2);
+            border-color: var(--gold);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #444;
+            padding-bottom: 8px;
+            font-size: 14px;
+            margin-bottom: 12px;
+            color: var(--gold);
+        }
+
+        .order-item-list {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .order-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            background: #0a0a0a;
+            border-radius: 6px;
+            padding: 8px;
+            border: 1px solid #222;
+        }
+
+        .order-item img {
+            width: 55px;
+            height: 55px;
+            border-radius: 6px;
+            object-fit: cover;
+            margin-right: 12px;
+            border: 1px solid var(--gold);
+        }
+
+        .order-item span {
+            font-size: 13px;
+            color: #bbb;
+        }
+
+        .customer-info {
+            margin-top: 12px;
+            padding: 12px;
+            background: #0d0d0d;
+            border: 1px solid #222;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .customer-info strong {
+            color: var(--gold);
+        }
+
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 12px;
+            color: var(--gold);
+        }
+
+        .empty-message {
+            padding: 80px 20px;
+            text-align: center;
+            font-size: 18px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container order-container">
+    <h1>Order History</h1>
+    <div id="orders-list"></div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        renderOrders();
+    });
+
+    function renderOrders() {
+        const ordersListEl = document.getElementById("orders-list");
+        const orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+        ordersListEl.innerHTML = "";
+
+        if (orders.length === 0) {
+            ordersListEl.innerHTML = `
+                <div class="empty-message">
+                    No orders found in local storage.
+                </div>
+            `;
+            return;
+        }
+
+        [...orders].reverse().forEach(order => {
+            const itemListHTML = order.items.map(item => `
+                <li class="order-item">
+                    <img src="${item.img || 'default.jpg'}" alt="${item.name}">
+                    <div>
+                        ${item.quantity} x <strong>${item.name}</strong><br>
+                        <span>Rs ${item.price.toLocaleString('en-US')} each</span>
+                    </div>
+                </li>
+            `).join("");
+
+            const div = document.createElement("div");
+            div.className = "order-card";
+
+            div.innerHTML = `
+                <div class="order-header">
+                    <span>Order ID: <strong>#${order.id}</strong></span>
+                    <span>${order.date}</span>
+                </div>
+
+                <ul class="order-item-list">${itemListHTML}</ul>
+
+                <div class="customer-info">
+                    <strong>Customer:</strong> ${order.customerInfo.name}<br>
+                    <strong>Phone:</strong> ${order.customerInfo.phone}<br>
+                    <strong>Address:</strong> ${order.customerInfo.address}<br>
+                    <strong>Payment:</strong> ${order.customerInfo.payment}
+                </div>
+
+                <div class="total">
+                    Total: Rs ${order.total.toLocaleString('en-US')}
+                </div>
+            `;
+
+            ordersListEl.appendChild(div);
+        });
+    }
+</script>
+
+</body>
+</html>
